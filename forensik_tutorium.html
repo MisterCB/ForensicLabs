@@ -4,66 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forensik-Tutorium</title>
-    <script src="forensik_tutorium.config.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="forensik_tutorium.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-white text-slate-800 font-sans min-h-screen flex flex-col selection:bg-cyber-500 selection:text-white">
-    <header class="border-b border-slate-200 bg-white/90 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="p-2 bg-cyber-500/10 border border-cyber-500/30 rounded-lg text-cyber-400">
-                    <i class="fa-solid fa-user-shield text-xl"></i>
-                </div>
-                <div>
-                    <h1 class="font-bold text-lg text-slate-900 tracking-wide">Digital Forensics Tutorium</h1>
-                </div>
+<body class="page">
+    <header class="siteHeader">
+        <div class="headerLayout">
+            <div class="logoContainer">
+                <img src="bilder/hsalbsig.png" alt="Hochschule Albstadt-Sigmaringen" class="headerLogo">
             </div>
-            <div class="hidden md:flex items-center gap-4">
-                <div class="text-right">
-                    <div class="text-xs text-slate-400">Lernfortschritt</div>
-                    <div class="text-sm font-semibold text-cyber-400" id="progress-text">0% abgeschlossen</div>
+            <h1 class="pageTitle">Digital Forensics Tutorium</h1>
+            <div class="progressPanel">
+                <div class="progressCopy">
+                    <div class="progressLabel">Lernfortschritt</div>
+                    <div class="progressText" id="learning-progress-text">0% abgeschlossen</div>
                 </div>
-                <div class="w-32 bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-200">
-                    <div id="progress-bar" class="bg-gradient-to-r from-cyber-500 to-accent-purple h-full w-0 transition-all duration-500"></div>
+                <div class="progressTrack">
+                    <div id="learning-progress-bar" class="progressBar"></div>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
-        <nav class="flex flex-wrap gap-2 border-b border-slate-200 pb-4" aria-label="Kapitel-Navigation">
-            <button onclick="switchTab('theory')" id="tab-theory" class="tab-btn active-tab px-5 py-2.5 rounded-lg font-medium text-sm transition-all flex items-center gap-2">
+    <main class="pageMain">
+        <nav class="chapterNavigation" aria-label="Kapitel-Navigation">
+            <button onclick="switchTab('theory')" id="chapter-tab-theory" class="chapterTab" aria-selected="true">
                 <i class="fa-solid fa-book-open"></i> 1. Theorie
             </button>
-            <button onclick="switchTab('technical')" id="tab-technical" class="tab-btn px-5 py-2.5 rounded-lg font-medium text-sm transition-all flex items-center gap-2">
+            <button onclick="switchTab('technical')" id="chapter-tab-technical" class="chapterTab" aria-selected="false">
                 <i class="fa-solid fa-microchip"></i> 2. Autopsy
             </button>
-            <button onclick="switchTab('artifacts')" id="tab-artifacts" class="tab-btn px-5 py-2.5 rounded-lg font-medium text-sm transition-all flex items-center gap-2">
+            <button onclick="switchTab('artifacts')" id="chapter-tab-artifacts" class="chapterTab" aria-selected="false">
                 <i class="fa-solid fa-box-open"></i> 3. Artefakte
             </button>
-            <button onclick="switchTab('exercises')" id="tab-exercises" class="tab-btn px-5 py-2.5 rounded-lg font-medium text-sm transition-all flex items-center gap-2">
+            <button onclick="switchTab('exercises')" id="chapter-tab-exercises" class="chapterTab" aria-selected="false">
                 <i class="fa-solid fa-list-check"></i> 4. Übungen
             </button>
-            <button onclick="switchTab('scenario')" id="tab-scenario" class="tab-btn px-5 py-2.5 rounded-lg font-medium text-sm transition-all flex items-center gap-2">
+            <button onclick="switchTab('scenario')" id="chapter-tab-scenario" class="chapterTab" aria-selected="false">
                 <i class="fa-solid fa-route"></i> 5. Szenario
             </button>
         </nav>
 
-        <section id="content-theory" class="tab-content flex flex-col gap-6">
-            <div class="chapter-header">
-                <h2><i class="fa-solid fa-book-open text-cyber-400"></i> 1. Theorie</h2>
+        <section id="chapter-content-theory" class="chapterSection">
+            <div class="chapterHeader">
+                <h2><i class="fa-solid fa-book-open"></i> 1. Theorie</h2>
                 <p>Platzhalter für theoretische Grundlagen und Lernziele.</p>
             </div>
-            <div class="placeholder-grid">
-                <div class="placeholder-card"><h3>Platzhalter: Thema 1</h3><p>Inhalt folgt.</p></div>
-                <div class="placeholder-card"><h3>Platzhalter: Thema 2</h3><p>Inhalt folgt.</p></div>
+            <div class="placeholderGrid">
+                <div class="placeholderCard"><h3>Platzhalter: Thema 1</h3><p>Inhalt folgt.</p></div>
+                <div class="placeholderCard"><h3>Platzhalter: Thema 2</h3><p>Inhalt folgt.</p></div>
             </div>
         </section>
 
-        <section id="content-technical" class="tab-content hidden flex flex-col gap-6">
-            <div class="autopsy-hero">
+        <section id="chapter-content-technical" class="chapterSection" hidden>
+            <div class="autopsyHero">
                 <img src="bilder/AutopsyStartUp.jpg" alt="Startansicht von Autopsy">
                 <div>
                     <span class="eyebrow">Praktische Analyseumgebung</span>
@@ -71,30 +65,30 @@
                     <p>Forensisches Analysetool für Festplatten und Dateisysteme.</p>
                 </div>
             </div>
-            <div class="chapter-header autopsy-intro">
+            <div class="autopsyIntro">
                 <p>Open Source Forensik-Tool für die Analyse von Festplatten, Dateisystemen und Mobilgeräten. <br>
                     Die Analysemethoden sind transparent und wissenschaftlich überprüfbar, was ein entscheidendes Kriterium ist
                     für die Verwendbarkeit von Beweisen vor Gericht. <br>
                     Autopsy wurde im Jahr 2000 von Brian Carrier entwickelt und durch die Unterstützung von Sleuth Kit Labs erweitert.
                 </p>
             </div>
-            <div class="autopsy-section-title">
+            <div class="autopsyTitle">
                 <span class="eyebrow">Kernfunktionen</span>
                 <h3>Warum Autopsy?</h3>
             </div>
-            <div class="autopsy-grid">
-                <div class="placeholder-card autopsy-card autopsy-card-blue"><div class="card-icon"><i class="fa-solid fa-hard-drive"></i></div><h3>Technische Kapazitäten</h3>
+            <div class="autopsyGrid">
+                <div class="blueCard"><div class="cardIcon"><i class="fa-solid fa-hard-drive"></i></div><h3>Technische Kapazitäten</h3>
                     <p><strong>Wiederherstellung gelöschter Dateien:</strong> <br>
                         Autopsy erkennt und rekonstruiert gelöschte Dateien, sofern die zugehörigen
                         Datenblöcke noch nicht überschrieben wurden <br>
                         <strong>File Carving:</strong> <br>
                         Geht das Dateisystem verloren oder wurde der Papierkorb geleert, extrahiert Autopsy Dateien anhand
-                        ihrer Header- und Footer-Signaturen direkt aus dem unzugeordneten Speicherplatz (unallocated space).
+                        ihrer Header- und Footer-Signaturen direkt aus dem unzugeordneten Speicherplatz (unallocated space). <br>
                         <strong>Inhalts- und Volltextsuche:</strong><br>
                         Dank integrierter Indizierung durchsucht das Tool den gesamten Datenträger nach Schlagwörtern (z.B. Dateienamen)
                     </p>
                 </div>
-                <div class="placeholder-card autopsy-card autopsy-card-purple"><div class="card-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Analysefunktionen</h3>
+                <div class="purpleCard"><div class="cardIcon"><i class="fa-solid fa-chart-line"></i></div><h3>Analysefunktionen</h3>
                     <p><strong>Modulare Analyse (Ingest Modules):</strong><br>
                         Automatisierte Auswertung beim Einlesen des Images
                         (z.B. Recent Activity, Keyword Search, File Type Identification) <br>
@@ -106,7 +100,7 @@
                         oder zum Identifizieren von bekannten Beweismitteln. <br>
                     </p>
                 </div>
-                <div class="placeholder-card autopsy-card autopsy-card-amber"><div class="card-icon"><i class="fa-solid fa-fingerprint"></i></div><h3>Artefakt-Extraktion</h3>
+                <div class="amberCard"><div class="cardIcon"><i class="fa-solid fa-fingerprint"></i></div><h3>Artefakt-Extraktion</h3>
                     <p><strong>USB-Gerätehistorie (Registry):</strong> <br>
                         Auslesen von Hardwareinforamationen und Zeitstempeln, um nachzuweisen, wann ein spezifischer USB-Stick
                         angeschlossen und entfernt wurde. <br>
@@ -117,13 +111,13 @@
                         Spuren auf dem Arbeitsplatz zu verknüpfen. <br>
                     </p>
                 </div>
-                <div class="placeholder-card autopsy-image-panel">
-                    <div class="card-icon"><i class="fa-solid fa-image"></i></div>
+                <div class="imagePanel">
+                    <div class="cardIcon"><i class="fa-solid fa-image"></i></div>
                     <h3>Analyse einer Image mit Autopsy</h3>
                     <p>Die Analyse erfolgt in drei Schritten:</p>
-                    <div class="autopsy-step-grid">
-                        <article class="autopsy-step autopsy-step-blue">
-                            <span class="step-number">01</span>
+                    <div class="stepGrid">
+                        <article class="blueStep">
+                            <span class="stepNumber">01</span>
                             <h4>Image einlesen</h4>
                             <p>Wir führen die Sequenz einer typischen statischen Übernahme durch (Static Acquisition).</p>
                             <ol>
@@ -133,14 +127,14 @@
                                 <li>Abbild auf Integrität prüfen</li>
                             </ol>
                         </article>
-                        <article class="autopsy-step autopsy-step-purple">
-                            <span class="step-number">02</span>
+                        <article class="purpleStep">
+                            <span class="stepNumber">02</span>
                             <h4>Image in Autopsy laden</h4>
                             <p>Das Abbild in Autopsy laden, die Analyseparameter konfigurieren und die gewünschten Ingest-Module auswählen.</p>
                             <p>Autopsy führt anschließend eine vollständige Analyse durch und erstellt eine Übersicht der gefundenen Artefakte.</p>
                         </article>
-                        <article class="autopsy-step autopsy-step-amber">
-                            <span class="step-number">03</span>
+                        <article class="amberStep">
+                            <span class="stepNumber">03</span>
                             <h4>Artefakte analysieren und extrahieren</h4>
                             <p>Die gefundenen Spuren untersuchen, bewerten und für die weitere forensische Auswertung sichern.</p>
                         </article>
@@ -148,168 +142,168 @@
                 </div>
             </div>
             <h3>Kurzgefasst:</h3>
-            <div class="evidence-flow">
-                <div><span class="flow-number">01</span><strong>Image einlesen</strong><small>Datenträger forensisch sichern</small></div>
+            <div class="evidenceFlow">
+                <div><span class="flowNumber">01</span><strong>Image einlesen</strong><small>Datenträger forensisch sichern</small></div>
                 <i class="fa-solid fa-arrow-right"></i>
-                <div><span class="flow-number">02</span><strong>Ingest analysieren</strong><small>Module und Zeitachsen auswerten</small></div>
+                <div><span class="flowNumber">02</span><strong>Ingest analysieren</strong><small>Module und Zeitachsen auswerten</small></div>
                 <i class="fa-solid fa-arrow-right"></i>
-                <div><span class="flow-number">03</span><strong>Spuren korrelieren</strong><small>Artefakte als Beweise einordnen</small></div>
+                <div><span class="flowNumber">03</span><strong>Spuren korrelieren</strong><small>Artefakte als Beweise einordnen</small></div>
             </div>
         </section>
 
-        <section id="content-artifacts" class="tab-content hidden flex flex-col gap-6">
-            <div class="chapter-header">
-                <h2><i class="fa-solid fa-box-open text-cyber-400"></i> 3. Artefakte</h2>
+        <section id="chapter-content-artifacts" class="chapterSection" hidden>
+            <div class="chapterHeader">
+                <h2><i class="fa-solid fa-box-open"></i> 3. Artefakte</h2>
                 <p>Platzhalter für die Beschreibung, Einordnung und Auswertung relevanter Artefakte.</p>
             </div>
-            <div class="placeholder-card"><h3>Platzhalter: Artefakt-Übersicht</h3><p>Inhalt folgt.</p></div>
+            <div class="placeholderCard"><h3>Platzhalter: Artefakt-Übersicht</h3><p>Inhalt folgt.</p></div>
         </section>
 
-        <section id="content-exercises" class="tab-content hidden flex flex-col gap-6">
-            <div class="chapter-header">
-                <h2><i class="fa-solid fa-list-check text-cyber-400"></i> 4. Übungen</h2>
+        <section id="chapter-content-exercises" class="chapterSection" hidden>
+            <div class="chapterHeader">
+                <h2><i class="fa-solid fa-list-check"></i> 4. Übungen</h2>
                 <p>Übe die forensische Ablaufkette, ordne Artefakte zu und überprüfe dein Wissen im Abschluss-Quiz.</p>
             </div>
 
-            <section class="exercise-panel flex flex-col gap-6" aria-labelledby="exercise-sequence-title">
-                <div class="exercise-intro">
-                    <h2 id="exercise-sequence-title"><i class="fa-solid fa-arrow-down-1-9 text-cyber-400"></i> Übung 1: Die forensische Ablaufkette</h2>
+            <section class="exercisePanel" aria-labelledby="sequence-exercise-heading">
+                <div class="exerciseIntro">
+                    <h2 id="sequence-exercise-heading"><i class="fa-solid fa-arrow-down-1-9"></i> Übung 1: Die forensische Ablaufkette</h2>
                     <p>Bringe die 5 Schritte eines forensischen Ermittlungsverfahrens in die richtige chronologische Reihenfolge. Ziehe die Kärtchen an die passende Stelle.</p>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div class="exercise-card">
-                        <h3><i class="fa-solid fa-hand text-cyber-400"></i> Verfügbare Schritte (Ziehen):</h3>
-                        <div id="seq-source" class="exercise-source flex flex-col gap-3 min-h-[300px]" data-exercise="sequence" aria-label="Verfügbare Schritte">
-                            <div id="step-hash" draggable="true" data-home="seq-source" data-order="1" class="draggable-item bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-lg text-sm text-slate-200 font-medium flex items-center justify-between shadow-sm">
-                                <span><i class="fa-solid fa-fingerprint text-cyber-400 mr-2"></i> SHA-256 Hashwert der VM-Disk sichern</span>
-                                <i class="fa-solid fa-grip-vertical text-slate-500"></i>
+                <div class="exerciseColumns">
+                    <div class="exerciseCard">
+                        <h3><i class="fa-solid fa-hand"></i> Verfügbare Schritte (Ziehen):</h3>
+                        <div id="sequence-exercise-source" class="itemSource" data-exercise="sequence" aria-label="Verfügbare Schritte">
+                            <div id="sequence-step-hash-verification" draggable="true" data-home="sequence-exercise-source" data-order="1" class="draggableItem">
+                                <span><i class="fa-solid fa-fingerprint"></i> SHA-256 Hashwert der VM-Disk sichern</span>
+                                <i class="fa-solid fa-grip-vertical"></i>
                             </div>
-                            <div id="step-report" draggable="true" data-home="seq-source" data-order="2" class="draggable-item bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-lg text-sm text-slate-200 font-medium flex items-center justify-between shadow-sm">
-                                <span><i class="fa-solid fa-file-contract text-accent-green mr-2"></i> Forensisches Gutachten &amp; Bericht schreiben</span>
-                                <i class="fa-solid fa-grip-vertical text-slate-500"></i>
+                            <div id="sequence-step-report-writing" draggable="true" data-home="sequence-exercise-source" data-order="2" class="draggableItem">
+                                <span><i class="fa-solid fa-file-contract"></i> Forensisches Gutachten &amp; Bericht schreiben</span>
+                                <i class="fa-solid fa-grip-vertical"></i>
                             </div>
-                            <div id="step-shutdown" draggable="true" data-home="seq-source" data-order="3" class="draggable-item bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-lg text-sm text-slate-200 font-medium flex items-center justify-between shadow-sm">
-                                <span><i class="fa-solid fa-power-off text-accent-rose mr-2"></i> VM ordnungsgemäß herunterfahren (statisches Image)</span>
-                                <i class="fa-solid fa-grip-vertical text-slate-500"></i>
+                            <div id="sequence-step-virtual-machine-shutdown" draggable="true" data-home="sequence-exercise-source" data-order="3" class="draggableItem">
+                                <span><i class="fa-solid fa-power-off"></i> VM ordnungsgemäß herunterfahren (statisches Image)</span>
+                                <i class="fa-solid fa-grip-vertical"></i>
                             </div>
-                            <div id="step-analyze" draggable="true" data-home="seq-source" data-order="4" class="draggable-item bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-lg text-sm text-slate-200 font-medium flex items-center justify-between shadow-sm">
-                                <span><i class="fa-solid fa-magnifying-glass-chart text-accent-purple mr-2"></i> Artefakte in Autopsy analysieren ($MFT, Registry, LNK)</span>
-                                <i class="fa-solid fa-grip-vertical text-slate-500"></i>
+                            <div id="sequence-step-artifact-analysis" draggable="true" data-home="sequence-exercise-source" data-order="4" class="draggableItem">
+                                <span><i class="fa-solid fa-magnifying-glass-chart"></i> Artefakte in Autopsy analysieren ($MFT, Registry, LNK)</span>
+                                <i class="fa-solid fa-grip-vertical"></i>
                             </div>
-                            <div id="step-autopsy" draggable="true" data-home="seq-source" data-order="5" class="draggable-item bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-lg text-sm text-slate-200 font-medium flex items-center justify-between shadow-sm">
-                                <span><i class="fa-solid fa-box-open text-accent-amber mr-2"></i> Disk-Image (VDI/VMDK) in Autopsy importieren</span>
-                                <i class="fa-solid fa-grip-vertical text-slate-500"></i>
+                            <div id="sequence-step-image-import" draggable="true" data-home="sequence-exercise-source" data-order="5" class="draggableItem">
+                                <span><i class="fa-solid fa-box-open"></i> Disk-Image (VDI/VMDK) in Autopsy importieren</span>
+                                <i class="fa-solid fa-grip-vertical"></i>
                             </div>
                         </div>
                     </div>
-                    <div class="exercise-card flex flex-col justify-between">
+                    <div class="actionCard">
                         <div>
-                            <h3><i class="fa-solid fa-list-ol text-accent-purple"></i> Richtige Reihenfolge (1–5):</h3>
-                            <div class="flex flex-col gap-3">
-                                <div class="drop-zone" data-exercise="sequence" data-slot="1" aria-label="Schritt 1"><span class="slot-label">SCHRITT 1:</span></div>
-                                <div class="drop-zone" data-exercise="sequence" data-slot="2" aria-label="Schritt 2"><span class="slot-label">SCHRITT 2:</span></div>
-                                <div class="drop-zone" data-exercise="sequence" data-slot="3" aria-label="Schritt 3"><span class="slot-label">SCHRITT 3:</span></div>
-                                <div class="drop-zone" data-exercise="sequence" data-slot="4" aria-label="Schritt 4"><span class="slot-label">SCHRITT 4:</span></div>
-                                <div class="drop-zone" data-exercise="sequence" data-slot="5" aria-label="Schritt 5"><span class="slot-label">SCHRITT 5:</span></div>
+                            <h3><i class="fa-solid fa-list-ol"></i> Richtige Reihenfolge (1–5):</h3>
+                            <div class="slotList">
+                                <div class="dropZone" data-exercise="sequence" data-slot="1" aria-label="Schritt 1"><span class="slotLabel">SCHRITT 1:</span></div>
+                                <div class="dropZone" data-exercise="sequence" data-slot="2" aria-label="Schritt 2"><span class="slotLabel">SCHRITT 2:</span></div>
+                                <div class="dropZone" data-exercise="sequence" data-slot="3" aria-label="Schritt 3"><span class="slotLabel">SCHRITT 3:</span></div>
+                                <div class="dropZone" data-exercise="sequence" data-slot="4" aria-label="Schritt 4"><span class="slotLabel">SCHRITT 4:</span></div>
+                                <div class="dropZone" data-exercise="sequence" data-slot="5" aria-label="Schritt 5"><span class="slotLabel">SCHRITT 5:</span></div>
                             </div>
                         </div>
-                        <div class="exercise-actions">
-                            <button type="button" class="exercise-button" data-reset="sequence"><i class="fa-solid fa-rotate-left mr-1"></i> Zurücksetzen</button>
-                            <button type="button" class="exercise-button exercise-button-primary" data-check="sequence">Prüfen</button>
+                        <div class="exerciseActions">
+                            <button type="button" class="exerciseButton" data-reset="sequence"><i class="fa-solid fa-rotate-left"></i> Zurücksetzen</button>
+                            <button type="button" class="primaryButton" data-check="sequence">Prüfen</button>
                         </div>
                     </div>
                 </div>
-                <div id="dd1-feedback" class="exercise-feedback hidden" role="status" aria-live="polite"></div>
+                <div id="sequence-exercise-feedback" class="feedback" role="status" aria-live="polite" hidden></div>
             </section>
 
-            <section class="exercise-panel flex flex-col gap-6" aria-labelledby="exercise-artifact-title">
-                <div class="exercise-intro">
-                    <h2 id="exercise-artifact-title"><i class="fa-solid fa-puzzle-piece text-accent-purple"></i> Übung 2: Artefakte &amp; deren forensische Bedeutung</h2>
+            <section class="exercisePanel" aria-labelledby="artifact-matching-exercise-heading">
+                <div class="exerciseIntro">
+                    <h2 id="artifact-matching-exercise-heading"><i class="fa-solid fa-puzzle-piece"></i> Übung 2: Artefakte &amp; deren forensische Bedeutung</h2>
                     <p>Ordne die Spuren (Artefakte) der passenden ermittlungstechnischen Erkenntnis zu.</p>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div class="exercise-card">
+                <div class="exerciseColumns">
+                    <div class="exerciseCard">
                         <h3>Gefundene Artefakte:</h3>
-                        <div id="art-source" class="exercise-source flex flex-col gap-3 min-h-[280px]" data-exercise="artifacts" aria-label="Gefundene Artefakte">
-                            <div id="art-usbstor" draggable="true" data-home="art-source" data-order="1" class="draggable-item bg-slate-800 border border-slate-700 p-3 rounded-lg text-sm text-cyber-400 font-mono font-semibold flex items-center justify-between">
-                                <span><i class="fa-brands fa-usb mr-2"></i> Registry: USBSTOR-Schlüssel</span>
-                                <i class="fa-solid fa-grip-vertical text-slate-500"></i>
+                        <div id="artifact-matching-source" class="itemSource" data-exercise="artifacts" aria-label="Gefundene Artefakte">
+                            <div id="artifact-usb-registry-entry" draggable="true" data-home="artifact-matching-source" data-order="1" class="draggableItem">
+                                <span><i class="fa-brands fa-usb"></i> Registry: USBSTOR-Schlüssel</span>
+                                <i class="fa-solid fa-grip-vertical"></i>
                             </div>
-                            <div id="art-mft" draggable="true" data-home="art-source" data-order="2" class="draggable-item bg-slate-800 border border-slate-700 p-3 rounded-lg text-sm text-accent-purple font-mono font-semibold flex items-center justify-between">
-                                <span><i class="fa-solid fa-table mr-2"></i> Dateisystem: $MFT (Master File Table)</span>
-                                <i class="fa-solid fa-grip-vertical text-slate-500"></i>
+                            <div id="artifact-master-file-table" draggable="true" data-home="artifact-matching-source" data-order="2" class="draggableItem">
+                                <span><i class="fa-solid fa-table"></i> Dateisystem: $MFT (Master File Table)</span>
+                                <i class="fa-solid fa-grip-vertical"></i>
                             </div>
-                            <div id="art-lnk" draggable="true" data-home="art-source" data-order="3" class="draggable-item bg-slate-800 border border-slate-700 p-3 rounded-lg text-sm text-accent-green font-mono font-semibold flex items-center justify-between">
-                                <span><i class="fa-solid fa-link mr-2"></i> LNK-Dateien &amp; „Zuletzt verwendet“</span>
-                                <i class="fa-solid fa-grip-vertical text-slate-500"></i>
+                            <div id="artifact-shortcut-files" draggable="true" data-home="artifact-matching-source" data-order="3" class="draggableItem">
+                                <span><i class="fa-solid fa-link"></i> LNK-Dateien &amp; „Zuletzt verwendet“</span>
+                                <i class="fa-solid fa-grip-vertical"></i>
                             </div>
-                            <div id="art-event" draggable="true" data-home="art-source" data-order="4" class="draggable-item bg-slate-800 border border-slate-700 p-3 rounded-lg text-sm text-accent-rose font-mono font-semibold flex items-center justify-between">
-                                <span><i class="fa-solid fa-clock mr-2"></i> Ereignisprotokolle: System.evtx</span>
-                                <i class="fa-solid fa-grip-vertical text-slate-500"></i>
+                            <div id="artifact-system-event-log" draggable="true" data-home="artifact-matching-source" data-order="4" class="draggableItem">
+                                <span><i class="fa-solid fa-clock"></i> Ereignisprotokolle: System.evtx</span>
+                                <i class="fa-solid fa-grip-vertical"></i>
                             </div>
                         </div>
                     </div>
-                    <div class="exercise-card flex flex-col justify-between">
+                    <div class="actionCard">
                         <div>
                             <h3>Erkenntnis im Ermittlungsfall:</h3>
-                            <div class="flex flex-col gap-4">
-                                <div class="artifact-prompt">
+                            <div class="promptList">
+                                <div class="artifactPrompt">
                                     <div>Belegt den Zeitpunkt, an dem der USB-Treiber geladen wurde:</div>
-                                    <div class="drop-zone" data-exercise="artifacts" data-match="art-event" aria-label="Artefakt für den Zeitpunkt des geladenen USB-Treibers"></div>
+                                    <div class="dropZone" data-exercise="artifacts" data-match="artifact-system-event-log" aria-label="Artefakt für den Zeitpunkt des geladenen USB-Treibers"></div>
                                 </div>
-                                <div class="artifact-prompt">
+                                <div class="artifactPrompt">
                                     <div>Liefert Seriennummer und Hardware-Hersteller des USB-Sticks:</div>
-                                    <div class="drop-zone" data-exercise="artifacts" data-match="art-usbstor" aria-label="Artefakt für Seriennummer und Hersteller"></div>
+                                    <div class="dropZone" data-exercise="artifacts" data-match="artifact-usb-registry-entry" aria-label="Artefakt für Seriennummer und Hersteller"></div>
                                 </div>
-                                <div class="artifact-prompt">
+                                <div class="artifactPrompt">
                                     <div>Belegt den Zugriff auf Dateipfade auf Wechseldatenträgern (z. B. E:\Urlaubsfotos):</div>
-                                    <div class="drop-zone" data-exercise="artifacts" data-match="art-lnk" aria-label="Artefakt für Dateipfade auf Wechseldatenträgern"></div>
+                                    <div class="dropZone" data-exercise="artifacts" data-match="artifact-shortcut-files" aria-label="Artefakt für Dateipfade auf Wechseldatenträgern"></div>
                                 </div>
-                                <div class="artifact-prompt">
+                                <div class="artifactPrompt">
                                     <div>Ermöglicht das Rekonstruieren gelöschter Dateinamen und Metadaten:</div>
-                                    <div class="drop-zone" data-exercise="artifacts" data-match="art-mft" aria-label="Artefakt für gelöschte Dateinamen und Metadaten"></div>
+                                    <div class="dropZone" data-exercise="artifacts" data-match="artifact-master-file-table" aria-label="Artefakt für gelöschte Dateinamen und Metadaten"></div>
                                 </div>
                             </div>
                         </div>
-                        <div class="exercise-actions">
-                            <button type="button" class="exercise-button" data-reset="artifacts"><i class="fa-solid fa-rotate-left mr-1"></i> Zurücksetzen</button>
-                            <button type="button" class="exercise-button exercise-button-primary" data-check="artifacts">Prüfen</button>
+                        <div class="exerciseActions">
+                            <button type="button" class="exerciseButton" data-reset="artifacts"><i class="fa-solid fa-rotate-left"></i> Zurücksetzen</button>
+                            <button type="button" class="primaryButton" data-check="artifacts">Prüfen</button>
                         </div>
                     </div>
                 </div>
-                <div id="dd2-feedback" class="exercise-feedback hidden" role="status" aria-live="polite"></div>
+                <div id="artifact-matching-feedback" class="feedback" role="status" aria-live="polite" hidden></div>
             </section>
 
-            <section class="exercise-panel flex flex-col gap-6" aria-labelledby="exercise-quiz-title">
-                <div class="exercise-intro exercise-quiz-heading">
+            <section class="exercisePanel" aria-labelledby="final-quiz-heading">
+                <div class="quizHeading">
                     <div>
-                        <h2 id="exercise-quiz-title"><i class="fa-solid fa-graduation-cap text-accent-amber"></i> Forensik-Abschluss-Quiz</h2>
+                        <h2 id="final-quiz-heading"><i class="fa-solid fa-graduation-cap"></i> Forensik-Abschluss-Quiz</h2>
                         <p>Teste dein Wissen zur Datenexfiltration und Systemanalyse.</p>
                     </div>
-                    <div class="quiz-score" aria-live="polite">
+                    <div class="quizScore" aria-live="polite">
                         <span>Erreichte Punkte</span>
-                        <strong id="quiz-score-display">0 / 7</strong>
+                        <strong id="final-quiz-score">0 / 7</strong>
                     </div>
                 </div>
-                <div id="quiz-container" class="flex flex-col gap-6"></div>
-                <div class="exercise-actions">
-                    <button type="button" class="exercise-button" data-reset-quiz><i class="fa-solid fa-rotate-left mr-1"></i> Quiz neustarten</button>
+                <div id="final-quiz-questions" class="quizQuestions"></div>
+                <div class="exerciseActions">
+                    <button type="button" class="exerciseButton" data-reset-quiz><i class="fa-solid fa-rotate-left"></i> Quiz neustarten</button>
                 </div>
-                <div id="quiz-feedback" class="exercise-feedback hidden" role="status" aria-live="polite"></div>
+                <div id="final-quiz-feedback" class="feedback" role="status" aria-live="polite" hidden></div>
             </section>
         </section>
 
-        <section id="content-scenario" class="tab-content hidden flex flex-col gap-6">
-            <div class="chapter-header">
-                <h2><i class="fa-solid fa-route text-cyber-400"></i> 5. Szenario</h2>
+        <section id="chapter-content-scenario" class="chapterSection" hidden>
+            <div class="chapterHeader">
+                <h2><i class="fa-solid fa-route"></i> 5. Szenario</h2>
                 <p>Platzhalter für das Anwendungsszenario und den Ablauf der Fallbearbeitung.</p>
             </div>
-            <div class="placeholder-card"><h3>Platzhalter: Szenario</h3><p>Inhalt folgt.</p></div>
+            <div class="placeholderCard"><h3>Platzhalter: Szenario</h3><p>Inhalt folgt.</p></div>
         </section>
     </main>
 
-    <footer class="border-t border-slate-200 bg-slate-50 py-6 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">Forensik-Tutorium</div>
+    <footer class="siteFooter">
+        <div class="footerText">Forensik-Tutorium</div>
     </footer>
     <script src="forensik_tutorium.js"></script>
 </body>
