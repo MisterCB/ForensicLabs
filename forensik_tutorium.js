@@ -7,7 +7,13 @@ const state = {
 let draggedItemId = null;
 
 const exerciseSolutions = {
-    sequence: ['step-shutdown', 'step-hash', 'step-autopsy', 'step-analyze', 'step-report']
+    sequence: [
+        'sequence-step-virtual-machine-shutdown',
+        'sequence-step-hash-verification',
+        'sequence-step-image-import',
+        'sequence-step-artifact-analysis',
+        'sequence-step-report-writing'
+    ]
 };
 
 const quizQuestions = [
@@ -81,13 +87,12 @@ function switchTab(chapterId) {
         return;
     }
 
-    document.querySelectorAll('.tab-content').forEach((content) => {
-        content.classList.toggle('hidden', content.id !== `content-${chapterId}`);
+    document.querySelectorAll('.chapterSection').forEach((content) => {
+        content.hidden = content.id !== `chapter-content-${chapterId}`;
     });
 
-    document.querySelectorAll('.tab-btn').forEach((button) => {
-        const isActive = button.id === `tab-${chapterId}`;
-        button.classList.toggle('active-tab', isActive);
+    document.querySelectorAll('.chapterTab').forEach((button) => {
+        const isActive = button.id === `chapter-tab-${chapterId}`;
         button.setAttribute('aria-selected', String(isActive));
     });
 
@@ -97,46 +102,57 @@ function switchTab(chapterId) {
 
 function updateProgress() {
     const percentage = Math.round((state.visited.size / chapters.length) * 100);
-    document.getElementById('progress-bar').style.width = `${percentage}%`;
-    document.getElementById('progress-text').innerText = `${percentage}% abgeschlossen`;
+    document.getElementById('learning-progress-bar').style.width = `${percentage}%`;
+    document.getElementById('learning-progress-text').innerText = `${percentage}% abgeschlossen`;
 }
 
 function showFeedback(element, message, type) {
     element.textContent = message;
-    element.className = `exercise-feedback is-${type}`;
+    element.dataset.feedback = type;
+    element.hidden = false;
+}
+
+function hideFeedback(element) {
+    element.textContent = '';
+    delete element.dataset.feedback;
+    element.hidden = true;
 }
 
 function getExerciseItem(container) {
-    return container.querySelector('.draggable-item');
+    return container.querySelector('.draggableItem');
 }
 
 function resetExercise(exerciseId) {
-    const source = document.querySelector(`.exercise-source[data-exercise="${exerciseId}"]`);
-    const items = Array.from(document.querySelectorAll(`.exercise-source[data-exercise="${exerciseId}"] .draggable-item, .drop-zone[data-exercise="${exerciseId}"] .draggable-item`));
+    const source = document.querySelector(`.itemSource[data-exercise="${exerciseId}"]`);
+    const items = Array.from(document.querySelectorAll(`.itemSource[data-exercise="${exerciseId}"] .draggableItem, .dropZone[data-exercise="${exerciseId}"] .draggableItem`));
 
     items.sort((first, second) => Number(first.dataset.order) - Number(second.dataset.order));
     items.forEach((item) => source.appendChild(item));
 
-    document.querySelectorAll(`.drop-zone[data-exercise="${exerciseId}"]`).forEach((zone) => {
-        zone.classList.remove('is-correct', 'is-incorrect');
+    document.querySelectorAll(`.dropZone[data-exercise="${exerciseId}"]`).forEach((zone) => {
+        delete zone.dataset.status;
     });
 
-    const feedbackId = exerciseId === 'sequence' ? 'dd1-feedback' : 'dd2-feedback';
+    const feedbackId = exerciseId === 'sequence' ? 'sequence-exercise-feedback' : 'artifact-matching-feedback';
     const feedback = document.getElementById(feedbackId);
-    feedback.className = 'exercise-feedback hidden';
-    feedback.textContent = '';
+    hideFeedback(feedback);
 }
 
 function checkSequence() {
-    const zones = Array.from(document.querySelectorAll('.drop-zone[data-exercise="sequence"]'));
+    const zones = Array.from(document.querySelectorAll('.dropZone[data-exercise="sequence"]'));
     let correctCount = 0;
     let filledCount = 0;
 
     zones.forEach((zone, index) => {
         const item = getExerciseItem(zone);
         const isCorrect = item && item.id === exerciseSolutions.sequence[index];
-        zone.classList.toggle('is-correct', Boolean(isCorrect));
-        zone.classList.toggle('is-incorrect', Boolean(item) && !isCorrect);
+        if (isCorrect) {
+            zone.dataset.status = 'correct';
+        } else if (item) {
+            zone.dataset.status = 'incorrect';
+        } else {
+            delete zone.dataset.status;
+        }
         if (item) {
             filledCount += 1;
         }
@@ -145,7 +161,7 @@ function checkSequence() {
         }
     });
 
-    const feedback = document.getElementById('dd1-feedback');
+    const feedback = document.getElementById('sequence-exercise-feedback');
     if (correctCount === exerciseSolutions.sequence.length) {
         showFeedback(feedback, 'Richtig! Die forensische Ablaufkette ist vollständig und korrekt.', 'success');
     } else {
@@ -158,15 +174,20 @@ function checkSequence() {
 }
 
 function checkArtifacts() {
-    const zones = Array.from(document.querySelectorAll('.drop-zone[data-exercise="artifacts"]'));
+    const zones = Array.from(document.querySelectorAll('.dropZone[data-exercise="artifacts"]'));
     let correctCount = 0;
     let filledCount = 0;
 
     zones.forEach((zone) => {
         const item = getExerciseItem(zone);
         const isCorrect = item && item.id === zone.dataset.match;
-        zone.classList.toggle('is-correct', Boolean(isCorrect));
-        zone.classList.toggle('is-incorrect', Boolean(item) && !isCorrect);
+        if (isCorrect) {
+            zone.dataset.status = 'correct';
+        } else if (item) {
+            zone.dataset.status = 'incorrect';
+        } else {
+            delete zone.dataset.status;
+        }
         if (item) {
             filledCount += 1;
         }
@@ -175,7 +196,7 @@ function checkArtifacts() {
         }
     });
 
-    const feedback = document.getElementById('dd2-feedback');
+    const feedback = document.getElementById('artifact-matching-feedback');
     if (correctCount === zones.length) {
         showFeedback(feedback, 'Richtig! Alle vier Artefakte sind passend zugeordnet.', 'success');
     } else {
@@ -188,26 +209,25 @@ function checkArtifacts() {
 }
 
 function renderQuiz() {
-    const container = document.getElementById('quiz-container');
+    const container = document.getElementById('final-quiz-questions');
     container.innerHTML = '';
-    document.getElementById('quiz-score-display').textContent = `0 / ${quizQuestions.length}`;
-    const feedback = document.getElementById('quiz-feedback');
-    feedback.className = 'exercise-feedback hidden';
-    feedback.textContent = '';
+    document.getElementById('final-quiz-score').textContent = `0 / ${quizQuestions.length}`;
+    const feedback = document.getElementById('final-quiz-feedback');
+    hideFeedback(feedback);
 
     quizQuestions.forEach((question, questionIndex) => {
         const card = document.createElement('article');
-        card.className = 'quiz-question';
+        card.className = 'quizQuestion';
         const heading = document.createElement('h3');
         heading.textContent = `${questionIndex + 1}. ${question.question}`;
         card.appendChild(heading);
 
         const answers = document.createElement('div');
-        answers.className = 'quiz-answers';
+        answers.className = 'quizAnswers';
         question.answers.forEach((answer, answerIndex) => {
             const button = document.createElement('button');
             button.type = 'button';
-            button.className = 'quiz-answer';
+            button.className = 'quizAnswer';
             button.dataset.question = String(questionIndex);
             button.dataset.answer = String(answerIndex);
             button.textContent = answer;
@@ -216,7 +236,7 @@ function renderQuiz() {
         card.appendChild(answers);
 
         const result = document.createElement('p');
-        result.className = 'quiz-question-feedback';
+        result.className = 'quizAnswerFeedback';
         result.setAttribute('aria-live', 'polite');
         card.appendChild(result);
         container.appendChild(card);
@@ -231,42 +251,42 @@ function answerQuizQuestion(button) {
     const questionIndex = Number(button.dataset.question);
     const answerIndex = Number(button.dataset.answer);
     const question = quizQuestions[questionIndex];
-    const card = button.closest('.quiz-question');
-    const buttons = Array.from(card.querySelectorAll('.quiz-answer'));
+    const card = button.closest('.quizQuestion');
+    const buttons = Array.from(card.querySelectorAll('.quizAnswer'));
     const isCorrect = answerIndex === question.correct;
 
     buttons.forEach((answerButton) => {
         answerButton.disabled = true;
         if (Number(answerButton.dataset.answer) === question.correct) {
-            answerButton.classList.add('is-correct');
+            answerButton.dataset.answerState = 'correct';
         }
     });
     if (!isCorrect) {
-        button.classList.add('is-incorrect');
+        button.dataset.answerState = 'incorrect';
     }
 
-    const result = card.querySelector('.quiz-question-feedback');
+    const result = card.querySelector('.quizAnswerFeedback');
     result.textContent = isCorrect
         ? 'Richtig.'
         : `Nicht ganz. Richtig ist: ${question.answers[question.correct]}`;
 
-    const answered = document.querySelectorAll('.quiz-answer:disabled').length / question.answers.length;
-    const score = document.querySelectorAll('.quiz-answer.is-correct').length;
-    document.getElementById('quiz-score-display').textContent = `${score} / ${quizQuestions.length}`;
+    const answered = document.querySelectorAll('.quizAnswer:disabled').length / question.answers.length;
+    const score = document.querySelectorAll('.quizAnswer[data-answer-state="correct"]').length;
+    document.getElementById('final-quiz-score').textContent = `${score} / ${quizQuestions.length}`;
 
     if (answered === quizQuestions.length) {
-        const feedback = document.getElementById('quiz-feedback');
+        const feedback = document.getElementById('final-quiz-feedback');
         const message = `Quiz abgeschlossen: ${score} von ${quizQuestions.length} Punkten erreicht.`;
         showFeedback(feedback, message, score === quizQuestions.length ? 'success' : 'neutral');
     }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.tab-btn').forEach((button) => {
-        button.setAttribute('aria-selected', String(button.id === 'tab-theory'));
+    document.querySelectorAll('.chapterTab').forEach((button) => {
+        button.setAttribute('aria-selected', String(button.id === 'chapter-tab-theory'));
     });
 
-    document.querySelectorAll('.draggable-item').forEach((item) => {
+    document.querySelectorAll('.draggableItem').forEach((item) => {
         item.addEventListener('dragstart', (event) => {
             draggedItemId = item.id;
             event.dataTransfer.setData('text/plain', item.id);
@@ -277,20 +297,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    document.querySelectorAll('.exercise-source, .drop-zone').forEach((target) => {
+    document.querySelectorAll('.itemSource, .dropZone').forEach((target) => {
         target.addEventListener('dragover', (event) => {
             const draggedItem = document.getElementById(draggedItemId);
             const draggedContainer = draggedItem && draggedItem.closest('[data-exercise]');
             if (draggedContainer && draggedContainer.dataset.exercise === target.dataset.exercise) {
                 event.preventDefault();
-                target.classList.add('drag-over');
+                target.dataset.dragOver = 'true';
             }
         });
 
-        target.addEventListener('dragleave', () => target.classList.remove('drag-over'));
+        target.addEventListener('dragleave', () => delete target.dataset.dragOver);
         target.addEventListener('drop', (event) => {
             event.preventDefault();
-            target.classList.remove('drag-over');
+            delete target.dataset.dragOver;
             const draggedId = event.dataTransfer.getData('text/plain') || draggedItemId;
             const draggedItem = document.getElementById(draggedId);
             const origin = draggedItem && draggedItem.parentElement;
@@ -300,20 +320,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const displacedItem = target.classList.contains('drop-zone') ? getExerciseItem(target) : null;
+            const displacedItem = target.classList.contains('dropZone') ? getExerciseItem(target) : null;
             target.appendChild(draggedItem);
             if (displacedItem) {
                 origin.appendChild(displacedItem);
             }
 
             const exerciseId = target.dataset.exercise;
-            document.querySelectorAll(`.drop-zone[data-exercise="${exerciseId}"]`).forEach((zone) => {
-                zone.classList.remove('is-correct', 'is-incorrect');
+            document.querySelectorAll(`.dropZone[data-exercise="${exerciseId}"]`).forEach((zone) => {
+                delete zone.dataset.status;
             });
-            const feedbackId = exerciseId === 'sequence' ? 'dd1-feedback' : 'dd2-feedback';
+            const feedbackId = exerciseId === 'sequence' ? 'sequence-exercise-feedback' : 'artifact-matching-feedback';
             const feedback = document.getElementById(feedbackId);
-            feedback.className = 'exercise-feedback hidden';
-            feedback.textContent = '';
+            hideFeedback(feedback);
         });
     });
 
@@ -330,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
             checkArtifacts();
         } else if (button.hasAttribute('data-reset-quiz')) {
             renderQuiz();
-        } else if (button.classList.contains('quiz-answer')) {
+        } else if (button.classList.contains('quizAnswer')) {
             answerQuizQuestion(button);
         }
     });
