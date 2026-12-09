@@ -634,7 +634,164 @@ img {
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 0.75rem;
-    min-height: 6rem;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: 1.5rem;
+}
+
+.scenarioStepHeader {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 1rem;
+}
+
+.scenarioStepHeader h3 {
+    color: #0f172a;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-top: 0.35rem;
+}
+
+.scenarioFacts {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scenarioPanel,
+.scenarioHints {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.65rem;
+    min-width: 0;
+    padding: 1.1rem;
+}
+
+.scenarioPanel h4,
+.scenarioAnswer label {
+    align-items: center;
+    color: #0f172a;
+    display: flex;
+    font-size: 1rem;
+    font-weight: 700;
+    gap: 0.55rem;
+    margin-bottom: 0.5rem;
+}
+
+.scenarioPanel h4 i,
+.scenarioAnswer label i {
+    color: #0284c7;
+}
+
+.scenarioPanel p,
+.scenarioHints p,
+.scenarioHints li {
+    color: #475569;
+    line-height: 1.6;
+}
+
+.scenarioHints {
+    background: #eff6ff;
+    border-color: #bae6fd;
+}
+
+.scenarioSampleAnswer {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.scenarioHints.scenarioSampleAnswer summary {
+    color: #166534;
+}
+
+.scenarioSampleAnswer .scenarioHintContent {
+    border-color: #bbf7d0;
+}
+
+.scenarioAnswerPlaceholder {
+    color: #64748b;
+    font-style: italic;
+}
+
+.scenarioHints summary {
+    color: #075985;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.scenarioHints summary:focus-visible {
+    border-radius: 0.2rem;
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+.scenarioHintContent {
+    border-top: 1px solid #bae6fd;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+}
+
+.scenarioHintContent ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0.65rem 0 0 1.25rem;
+}
+
+.scenarioHintContent code {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 0.2rem;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+    padding: 0.1rem 0.25rem;
+}
+
+.scenarioTask {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.scenarioAnswer {
+    background: #ffffff;
+}
+
+.scenarioAnswer label {
+    cursor: pointer;
+}
+
+.scenarioAnswer textarea {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    color: #1e293b;
+    display: block;
+    font: inherit;
+    line-height: 1.6;
+    min-height: 14rem;
+    padding: 0.85rem 1rem;
+    resize: vertical;
+    width: 100%;
+}
+
+.scenarioAnswer textarea:focus-visible {
+    border-color: #0ea5e9;
+    outline: 3px solid rgba(14, 165, 233, 0.2);
+}
+
+.scenarioAnswer textarea::placeholder {
+    color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+    .scenarioContainer,
+    .scenarioStep {
+        padding: 1rem;
+    }
+
+    .scenarioFacts {
+        grid-template-columns: 1fr;
+    }
 }
 
 .placeholderCard h3,
