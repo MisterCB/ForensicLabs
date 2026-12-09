@@ -281,6 +281,28 @@ function answerQuizQuestion(button) {
     }
 }
 
+function answerMftQuestion(button) {
+    if (button.disabled) {
+        return;
+    }
+
+    const quiz = button.closest('.scenarioMftQuiz');
+    const isCorrect = button.dataset.mftAnswer === 'correct';
+    quiz.querySelectorAll('[data-mft-answer]').forEach((answerButton) => {
+        answerButton.disabled = true;
+        if (answerButton.dataset.mftAnswer === 'correct') {
+            answerButton.dataset.answerState = 'correct';
+        }
+    });
+    if (!isCorrect) {
+        button.dataset.answerState = 'incorrect';
+    }
+
+    quiz.querySelector('[data-mft-feedback]').textContent = isCorrect
+        ? 'Richtig. Gelöschte MFT-Einträge können erhalten bleiben, bis ihr Speicherplatz wiederverwendet wird. Für konkrete Verschiebeereignisse kann zusätzlich das $UsnJrnl Hinweise liefern.'
+        : 'Nicht ganz. Die MFT kann Hinweise enthalten, speichert aber kein vollständiges Verschiebeprotokoll. Gelöschte Einträge können bis zur Wiederverwendung erhalten bleiben.';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.chapterTab').forEach((button) => {
         button.setAttribute('aria-selected', String(button.id === 'chapter-tab-theory'));
@@ -349,6 +371,8 @@ document.addEventListener('DOMContentLoaded', () => {
             checkArtifacts();
         } else if (button.hasAttribute('data-reset-quiz')) {
             renderQuiz();
+        } else if (button.hasAttribute('data-mft-answer')) {
+            answerMftQuestion(button);
         } else if (button.classList.contains('quizAnswer')) {
             answerQuizQuestion(button);
         }
